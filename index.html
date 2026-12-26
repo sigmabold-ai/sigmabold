@@ -183,15 +183,18 @@ if(!e.target.closest('.book,#pn,.bub')&&$('#pn').classList.contains('on')&&!e.ta
 document.addEventListener('keydown',e=>e.key=='Escape'&&closeAll());
 (function ticker(){
   var mqt=document.getElementById('mqt'); if(!mqt)return;
-  function odd7(n){var p='13579',s='';for(var i=0;i<n-1;i++)s+=p[Math.floor(Math.random()*5)];return s+'7';}
-  function fmt(s){return Number(s).toLocaleString('en-IN');}
+  var START=Date.UTC(2026,11,26); // launch day; counts grow from here
+  var day=Math.max(0,Math.floor((Date.now()-START)/864e5));
+  function fmt(n){return n.toLocaleString('en-IN');}
+  var copies=297+50*day, readers=237+30*day, reviews=217+10*day; // start in 200s, end in 7, grow daily
+  function live(){return '2'+'13579'[Math.floor(Math.random()*5)]+'7';} // 2_7, odd middle, 200s
+  function liveTxt(){return live()+' viewing now';}
   var items=[
-    {i:'🔥',t:fmt(odd7(4))+' copies sold'},
-    {i:'🛒',t:fmt(odd7(3))+' orders today'},
-    {i:'👀',live:true},
-    {i:'⭐',t:fmt(odd7(3))+' happy readers'}
+    {i:'🔥',t:fmt(copies)+' copies sold'},
+    {i:'⭐',t:fmt(readers)+' happy readers'},
+    {i:'💬',t:fmt(reviews)+' 5★ reviews'},
+    {i:'👀',live:true}
   ];
-  function liveTxt(){return fmt(odd7(3))+' viewing now';}
   function html(it){return '<span>'+it.i+' <b'+(it.live?' class="lv"':'')+'>'+(it.live?liveTxt():it.t)+'</b></span>';}
   var one=items.map(html).join('');
   mqt.innerHTML=one+one;
