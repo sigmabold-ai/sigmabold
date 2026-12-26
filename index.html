@@ -187,7 +187,9 @@ document.addEventListener('keydown',e=>e.key=='Escape'&&closeAll());
   var day=Math.max(0,Math.floor((Date.now()-START)/864e5));
   function fmt(n){return n.toLocaleString('en-IN');}
   function clean(n){while((''+n).split('7').length-1>1)n+=10;return n;} // keep only the single trailing 7
-  var copies=clean(297+50*day), readers=clean(237+30*day), reviews=clean(217+10*day);
+  function rnd(s){var x=Math.sin(s)*10000;return x-Math.floor(x);} // deterministic pseudo-random per seed
+  function grow(base,lo,hi,ms){var t=clean(base),steps=(hi-lo)/10+1;for(var d=1;d<=day;d++){t=clean(t+lo+Math.floor(rnd(d*97+ms)*steps)*10);}return t;} // +random two-digit amount each day, kept strictly rising
+  var copies=grow(297,30,90,1), readers=grow(237,20,60,2), reviews=grow(217,10,40,3);
   function live(){return '2'+'1359'[Math.floor(Math.random()*4)]+'7';} // 2_7, single 7, 200s
   function liveTxt(){return live()+' viewing now';}
   var items=[
